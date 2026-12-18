@@ -1,1232 +1,456 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VJ PGs — Student PGs near Cambridge Institute of Technology, Bengaluru</title>
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            900: '#312e81',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Custom subtle scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-        /* Glass effect for sticky header */
-        .glass-header {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VJ PGs — Student Stays near Cambridge Institute of Technology, Bengaluru</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #141824;
+      --muted: #5c6578;
+      --accent: #1d4ed8;
+      --accent-dark: #1e40af;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --success: #0f766e;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: #fff;
+      padding: 28px 20px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px; margin-bottom: 18px;
+    }
+    .brand { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 16px;
+      font-weight: 600; cursor: pointer; font-size: 0.92rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    hero p, .hero-sub { color: rgba(255,255,255,0.88); max-width: 720px; }
+
+    .controls {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; margin: -20px auto 24px; position: relative; z-index: 2;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+    input, select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.95rem; background: #fff; color: var(--text);
+    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab {
+      padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge {
+      background: var(--accent-soft); color: var(--accent-dark);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .dist { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .card h3 { font-size: 1.12rem; margin-top: 6px; }
+    .addr { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-top: 8px; }
+    .amenities { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { font-size: 0.76rem; background: #f1f5f9; color: #334155; padding: 4px 8px; border-radius: 6px; }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 40px;
+    }
+    .panel-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .stat .num { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+    .stat .lbl { font-size: 0.82rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
+    .table-wrap { overflow-x: auto; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px; max-width: 460px; width: 100%;
+      padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    .status-msg {
+      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+      background: #ecfdf5; color: var(--success); font-size: 0.88rem; display: none;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
-
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
-
-    <!-- Top Navigation Header -->
-    <header class="glass-header sticky top-0 z-40 border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <!-- Brand Logo -->
-            <a href="#" class="flex items-center gap-2.5 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
-                    <i class="fa-solid fa-building-user text-lg"></i>
-                </div>
-                <div class="leading-tight">
-                    <span class="text-xl font-extrabold tracking-tight text-slate-900">VJ <span class="text-brand-600">PGs</span></span>
-                    <p class="text-[11px] font-medium text-slate-500 hidden sm:block">Near CIT, KR Puram, Bengaluru</p>
-                </div>
-            </a>
-
-            <!-- Navigation Actions -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                <a href="#listings" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
-                    <i class="fa-solid fa-list-ul"></i> Browse PGs
-                </a>
-                <button onclick="openTrackerModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition active:scale-95">
-                    <i class="fa-solid fa-table-columns"></i>
-                    <span class="hidden sm:inline">Daily Bookings Tracker</span>
-                    <span class="sm:hidden">Tracker</span>
-                    <span id="header-booking-count" class="ml-0.5 px-1.5 py-0.5 text-[11px] rounded-full bg-brand-500 text-white font-bold">0</span>
-                </button>
-            </div>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">VJ PGs</div>
+        <div class="nav-actions">
+          <a class="btn btn-light" href="https://docs.google.com/spreadsheets/d/1TTeCr_O9c49N6lVuzuaRYQn2u_fvJhL_qNP9S3f2z9I/edit" target="_blank" rel="noopener">Open Google Sheet</a>
+          <button class="btn btn-primary" id="openGenericBooking">Book a Slot</button>
         </div>
-    </header>
+      </div>
+      <h1>Verified Student PGs near Cambridge Institute of Technology</h1>
+      <p class="hero-sub">KR Puram &amp; surrounding Bengaluru stays — book a slot in seconds and log daily entries straight to Google Sheets.</p>
+    </div>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-            <div class="max-w-3xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-indigo-200 text-xs font-semibold mb-5">
-                    <i class="fa-solid fa-location-dot text-amber-400"></i>
-                    Cambridge Institute of Technology (CIT) • KR Puram, Bengaluru
-                </div>
-                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                    Find Verified Student PGs with <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-cyan-300">Instant Slot Booking</span>
-                </h1>
-                <p class="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-                    Browse curated Boys, Girls, and Unisex PGs around KR Puram, Bhattarahalli, B Narayanapura, and Mahadevapura. Book your preferred sharing option in seconds — every booking syncs directly to our daily Google Sheet tracker.
-                </p>
-
-                <!-- Quick Hero Stats -->
-                <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl">
-                    <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
-                        <p class="text-2xl font-bold text-white">8+</p>
-                        <p class="text-xs text-slate-300 mt-0.5">Verified PGs</p>
-                    </div>
-                    <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
-                        <p class="text-2xl font-bold text-white">₹5,000</p>
-                        <p class="text-xs text-slate-300 mt-0.5">Starting / month</p>
-                    </div>
-                    <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
-                        <p class="text-2xl font-bold text-emerald-400 flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live
-                        </p>
-                        <p class="text-xs text-slate-300 mt-0.5">Google Sheets Sync</p>
-                    </div>
-                    <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
-                        <p class="text-2xl font-bold text-white">Daily</p>
-                        <p class="text-xs text-slate-300 mt-0.5">Slot Tracking</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <main class="container">
+    <section class="controls" aria-label="Filter PGs">
+      <input type="search" id="searchInput" placeholder="Search PG name, road, or landmark..." />
+      <select id="typeFilter">
+        <option value="ALL">All Types (Boys / Girls / Unisex)</option>
+        <option value="Boys">Boys PG</option>
+        <option value="Girls">Girls PG</option>
+        <option value="Unisex">Unisex / Co-living</option>
+      </select>
+      <select id="sharingFilter">
+        <option value="ALL">All Sharing Options</option>
+        <option value="Single">Single</option>
+        <option value="2 Sharing">2 Sharing</option>
+        <option value="3 Sharing">3 Sharing</option>
+        <option value="4 Sharing">4 Sharing</option>
+      </select>
     </section>
 
-    <!-- Main Content Area -->
-    <main id="listings" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <!-- Filter Bar -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 mb-8">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-                <!-- Search Input -->
-                <div class="md:col-span-5 relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                    <input
-                        id="search-input"
-                        type="text"
-                        placeholder="Search by PG name, locality, or amenity..."
-                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition"
-                    >
-                </div>
-
-                <!-- Gender / Type Filter -->
-                <div class="md:col-span-4 flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
-                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider shrink-0 mr-1">Type:</span>
-                    <button data-type="All" class="type-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white shadow-sm transition shrink-0">All</button>
-                    <button data-type="Boys" class="type-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0">Boys</button>
-                    <button data-type="Girls" class="type-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0">Girls</button>
-                    <button data-type="Unisex" class="type-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0">Unisex</button>
-                </div>
-
-                <!-- Sharing Filter -->
-                <div class="md:col-span-3 flex items-center gap-2">
-                    <label for="sharing-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider shrink-0">Sharing:</label>
-                    <select
-                        id="sharing-filter"
-                        class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition"
-                    >
-                        <option value="All">All Sharing Options</option>
-                        <option value="Single">Single Sharing</option>
-                        <option value="Double">Double Sharing</option>
-                        <option value="Triple">Triple Sharing</option>
-                        <option value="Four">Four Sharing</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Results Count & Reset -->
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                <span id="results-count" class="font-medium">Showing 8 PGs near Cambridge Institute of Technology</span>
-                <button id="reset-filters-btn" class="text-brand-600 hover:text-brand-700 font-semibold hidden items-center gap-1">
-                    <i class="fa-solid fa-rotate-left"></i> Reset Filters
-                </button>
-            </div>
-        </div>
-
-        <!-- PG Listings Grid -->
-        <div id="pg-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Dynamically populated via JS -->
-        </div>
-
-        <!-- Empty State -->
-        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
-            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl">
-                <i class="fa-solid fa-building-circle-xmark"></i>
-            </div>
-            <h3 class="text-lg font-bold text-slate-800">No PGs match your filters</h3>
-            <p class="text-sm text-slate-500 mt-1">Try changing the search term, PG type, or sharing preference.</p>
-            <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition">
-                Show All PGs
-            </button>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-            <div class="flex items-center gap-2">
-                <span class="font-bold text-slate-800">VJ PGs</span>
-                <span>•</span>
-                <span>KR Puram & CIT Campus Student Housing</span>
-            </div>
-            <div class="flex items-center gap-4">
-                <button onclick="openTrackerModal()" class="text-brand-600 hover:text-brand-700 font-semibold flex items-center gap-1.5">
-                    <i class="fa-solid fa-table"></i> Open Daily Tracker
-                </button>
-                <span id="sheet-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Local Mode
-                </span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Booking Modal -->
-    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
-            <!-- Modal Header -->
-            <div class="px-6 py-4 bg-gradient-to-r from-brand-600 to-indigo-700 text-white flex items-start justify-between gap-4">
-                <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-indigo-200">Book a PG Slot</p>
-                    <h3 id="modal-pg-name" class="text-lg font-bold leading-snug mt-0.5">PG Name</h3>
-                    <p id="modal-pg-meta" class="text-xs text-indigo-100 mt-0.5">Locality • Type</p>
-                </div>
-                <button onclick="closeBookingModal()" class="p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition" aria-label="Close modal">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <!-- Booking Form View -->
-            <form id="booking-form" class="p-6 space-y-4 overflow-y-auto">
-                <input type="hidden" id="booking-pg-id">
-
-                <!-- Full Name -->
-                <div>
-                    <label for="user-name" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Full Name <span class="text-rose-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                        <input
-                            id="user-name"
-                            type="text"
-                            required
-                            placeholder="Enter your full name"
-                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-                        >
-                    </div>
-                </div>
-
-                <!-- Phone Number -->
-                <div>
-                    <label for="user-phone" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Phone Number (10 Digits) <span class="text-rose-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <i class="fa-solid fa-phone absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                        <input
-                            id="user-phone"
-                            type="tel"
-                            required
-                            maxlength="10"
-                            pattern="[0-9]{10}"
-                            placeholder="e.g., 9876543210"
-                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-                        >
-                    </div>
-                    <p id="phone-error" class="hidden text-xs text-rose-600 mt-1 font-medium">Please enter a valid 10-digit mobile number.</p>
-                </div>
-
-                <!-- College Name -->
-                <div>
-                    <label for="user-college" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        College Studying In <span class="text-rose-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <i class="fa-solid fa-graduation-cap absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                        <input
-                            id="user-college"
-                            type="text"
-                            required
-                            placeholder="Cambridge Institute of Technology"
-                            value="Cambridge Institute of Technology"
-                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-                        >
-                    </div>
-                </div>
-
-                <!-- Sharing Preference -->
-                <div>
-                    <label for="user-sharing" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Sharing Preference <span class="text-rose-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <i class="fa-solid fa-bed absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                        <select
-                            id="user-sharing"
-                            required
-                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-                        >
-                            <!-- Populated dynamically -->
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Sync Notice -->
-                <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                    <i class="fa-solid fa-circle-info text-brand-500 mt-0.5"></i>
-                    <span id="modal-sync-note">Your booking details will be logged with today's date in the Daily Bookings Tracker and synced to Google Sheets when configured.</span>
-                </div>
-
-                <!-- Submit Button -->
-                <button
-                    id="submit-booking-btn"
-                    type="submit"
-                    class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-500/20 flex items-center justify-center gap-2 transition active:scale-[0.98]"
-                >
-                    <i class="fa-solid fa-calendar-check"></i> Confirm Slot Booking
-                </button>
-            </form>
-
-            <!-- Booking Confirmation View (Hidden by default) -->
-            <div id="booking-confirmation" class="hidden p-6 text-center space-y-4 overflow-y-auto">
-                <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl">
-                    <i class="fa-solid fa-check"></i>
-                </div>
-                <div>
-                    <h4 class="text-xl font-extrabold text-slate-900">Slot Booked Successfully!</h4>
-                    <p class="text-sm text-slate-500 mt-1">Your request has been recorded for today.</p>
-                </div>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-sm space-y-2">
-                    <div class="flex justify-between">
-                        <span class="text-slate-500">Booking ID</span>
-                        <span id="conf-id" class="font-mono font-bold text-brand-600">VJPG-1001</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-slate-500">Date & Time</span>
-                        <span id="conf-date" class="font-medium text-slate-800">--</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-slate-500">PG Name</span>
-                        <span id="conf-pg" class="font-semibold text-slate-800 text-right max-w-[60%]">--</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-slate-500">Sharing</span>
-                        <span id="conf-sharing" class="font-semibold text-slate-800">--</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-slate-500">Student</span>
-                        <span id="conf-student" class="font-medium text-slate-800">--</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-slate-500">Google Sheets Sync</span>
-                        <span id="conf-sync" class="font-semibold text-emerald-600">--</span>
-                    </div>
-                </div>
-
-                <div class="flex gap-3 pt-2">
-                    <button onclick="closeBookingModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
-                        Done
-                    </button>
-                    <button onclick="closeBookingModal(); openTrackerModal();" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition">
-                        View Daily Tracker
-                    </button>
-                </div>
-            </div>
-        </div>
+    <div class="tabs">
+      <button class="tab active" data-view="listings">PG Listings</button>
+      <button class="tab" data-view="tracker">Daily Bookings Tracker</button>
     </div>
 
-    <!-- Daily Bookings Tracker & Google Sheets Setup Modal -->
-    <div id="tracker-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
-            <!-- Header -->
-            <div class="px-5 sm:px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center">
-                        <i class="fa-solid fa-table-list"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base sm:text-lg font-bold">Daily Bookings Tracker</h3>
-                        <p class="text-xs text-slate-300">Track student bookings day-by-day & connect Google Sheets</p>
-                    </div>
-                </div>
-                <button onclick="closeTrackerModal()" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition" aria-label="Close tracker">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
+    <section id="listingsView">
+      <div class="grid" id="pgGrid"></div>
+    </section>
 
-            <!-- Tabs -->
-            <div class="px-5 sm:px-6 border-b border-slate-200 bg-slate-50 flex items-center gap-2 overflow-x-auto">
-                <button onclick="switchTrackerTab('bookings')" id="tab-bookings" class="px-4 py-3 text-sm font-semibold border-b-2 border-brand-600 text-brand-600 whitespace-nowrap">
-                    <i class="fa-solid fa-calendar-day mr-1.5"></i> Daily Bookings Log
-                </button>
-                <button onclick="switchTrackerTab('sheets')" id="tab-sheets" class="px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-                    <i class="fa-solid fa-file-excel mr-1.5 text-emerald-600"></i> Google Sheets Setup
-                </button>
-            </div>
+    <section id="trackerView" class="panel" style="display:none;">
+      <div class="panel-header">
+        <div>
+          <h2>Daily Bookings Tracker (Browser + Google Form Sync)</h2>
+          <p style="color:var(--muted);font-size:0.9rem;">Every submission posts to your linked Google Sheet and records a local daily snapshot here.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="date" id="trackerDate" style="width:auto;" />
+          <button class="btn btn-outline" id="exportCsvBtn">Export CSV</button>
+        </div>
+      </div>
 
-            <!-- Tab Content: Bookings Log -->
-            <div id="panel-bookings" class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
-                <!-- Controls Row -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-center gap-2.5 flex-wrap">
-                        <label for="tracker-date-filter" class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Filter Date:</label>
-                        <input
-                            id="tracker-date-filter"
-                            type="date"
-                            class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"
-                        >
-                        <button onclick="setTrackerDateAll()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition">
-                            Show All Dates
-                        </button>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="exportBookingsCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
-                            <i class="fa-solid fa-download"></i> Export CSV
-                        </button>
-                        <button onclick="clearAllBookings()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">
-                            <i class="fa-solid fa-trash-can"></i> Clear
-                        </button>
-                    </div>
-                </div>
+      <div class="stats">
+        <div class="stat"><div class="num" id="statDayCount">0</div><div class="lbl">Bookings on Selected Day</div></div>
+        <div class="stat"><div class="num" id="statTotalCount">0</div><div class="lbl">Total Logged Bookings</div></div>
+        <div class="stat"><div class="num" id="statTopSharing">—</div><div class="lbl">Most Requested Sharing</div></div>
+      </div>
 
-                <!-- Daily Stats Cards -->
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                    <div class="p-3.5 rounded-xl bg-brand-50 border border-brand-100">
-                        <p class="text-[11px] font-semibold text-brand-700 uppercase">Total Shown</p>
-                        <p id="stat-total" class="text-2xl font-extrabold text-brand-900 mt-0.5">0</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                        <p class="text-[11px] font-semibold text-slate-500 uppercase">Single</p>
-                        <p id="stat-single" class="text-2xl font-extrabold text-slate-800 mt-0.5">0</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                        <p class="text-[11px] font-semibold text-slate-500 uppercase">Double</p>
-                        <p id="stat-double" class="text-2xl font-extrabold text-slate-800 mt-0.5">0</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                        <p class="text-[11px] font-semibold text-slate-500 uppercase">Triple</p>
-                        <p id="stat-triple" class="text-2xl font-extrabold text-slate-800 mt-0.5">0</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                        <p class="text-[11px] font-semibold text-slate-500 uppercase">Four</p>
-                        <p id="stat-four" class="text-2xl font-extrabold text-slate-800 mt-0.5">0</p>
-                    </div>
-                </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time</th>
+              <th>PG Name</th>
+              <th>Student Name</th>
+              <th>Phone</th>
+              <th>College</th>
+              <th>Sharing</th>
+              <th>Sheet Sync</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
-                <!-- Bookings Table -->
-                <div class="border border-slate-200 rounded-xl overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-sm">
-                            <thead>
-                                <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
-                                    <th class="px-4 py-3 font-semibold">Booking ID</th>
-                                    <th class="px-4 py-3 font-semibold">Date & Time</th>
-                                    <th class="px-4 py-3 font-semibold">Student Name</th>
-                                    <th class="px-4 py-3 font-semibold">Phone</th>
-                                    <th class="px-4 py-3 font-semibold">College</th>
-                                    <th class="px-4 py-3 font-semibold">PG Name</th>
-                                    <th class="px-4 py-3 font-semibold">Sharing</th>
-                                    <th class="px-4 py-3 font-semibold">Sheet Status</th>
-                                </tr>
-                            </thead>
-                            <tbody id="bookings-table-body" class="divide-y divide-slate-100 bg-white">
-                                <!-- Dynamically populated -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle" style="margin-bottom:4px;">Book a PG Slot</h2>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">Details sync directly to VJ PGs - Daily Booking Tracker.</p>
 
-            <!-- Tab Content: Google Sheets Setup -->
-            <div id="panel-sheets" class="hidden p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
-                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm text-emerald-900">
-                    <h4 class="font-bold flex items-center gap-2">
-                        <i class="fa-solid fa-circle-check text-emerald-600"></i> Real-Time Google Sheets Integration
-                    </h4>
-                    <p class="mt-1 text-emerald-800">
-                        Paste your deployed Google Apps Script Web App URL below. Every time a student books a PG slot, VJ PGs will automatically append their Name, Phone, College, PG, Sharing, and Date into your Google Sheet in real time.
-                    </p>
-                </div>
+      <form id="bookingForm">
+        <div class="field">
+          <label for="pgName">PG Name</label>
+          <select id="pgName" required></select>
+        </div>
+        <div class="field">
+          <label for="studentName">Full Name</label>
+          <input type="text" id="studentName" required placeholder="e.g. Varun Gowda" />
+        </div>
+        <div class="field">
+          <label for="studentPhone">Phone Number (10 digits)</label>
+          <input type="tel" id="studentPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" />
+        </div>
+        <div class="field">
+          <label for="studentCollege">College Name</label>
+          <input type="text" id="studentCollege" required value="Cambridge Institute of Technology" />
+        </div>
+        <div class="field">
+          <label for="sharingPref">Sharing Preference</label>
+          <select id="sharingPref" required>
+            <option value="Single">Single</option>
+            <option value="2 Sharing" selected>2 Sharing</option>
+            <option value="3 Sharing">3 Sharing</option>
+            <option value="4 Sharing">4 Sharing</option>
+          </select>
+        </div>
 
-                <!-- Webhook URL Input -->
-                <div class="space-y-2">
-                    <label for="sheets-url-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                        Google Apps Script Web App URL
-                    </label>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <input
-                            id="sheets-url-input"
-                            type="url"
-                            placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-                            class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
-                        >
-                        <button onclick="saveSheetsUrl()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition shrink-0">
-                            Save URL
-                        </button>
-                    </div>
-                    <p class="text-xs text-slate-500">Leave blank if you want to store bookings locally in the browser and export as CSV.</p>
-                </div>
+        <div class="status-msg" id="formStatus"></div>
 
-                <!-- Step-by-Step Instructions + Ready-to-Paste Script -->
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-sm font-bold text-slate-800">Ready-to-Paste Google Apps Script Code</h4>
-                        <button onclick="copyAppsScript()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
-                            <i class="fa-regular fa-copy"></i> Copy Script
-                        </button>
-                    </div>
-                    <ol class="text-xs text-slate-600 list-decimal list-inside space-y-1">
-                        <li>Open a new Google Sheet and go to <strong>Extensions → Apps Script</strong>.</li>
-                        <li>Replace the default code with the script below and click <strong>Save</strong>.</li>
-                        <li>Click <strong>Deploy → New deployment</strong>, choose type <strong>Web app</strong>.</li>
-                        <li>Set <strong>Execute as:</strong> Me, and <strong>Who has access:</strong> Anyone.</li>
-                        <li>Click <strong>Deploy</strong>, copy the Web App URL, and paste it above.</li>
-                    </ol>
-                    <pre id="apps-script-code" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs overflow-x-auto leading-relaxed">function doPost(e) {
-  try {
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    var data = JSON.parse(e.postData.contents);
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="closeModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitBookingBtn">Confirm &amp; Sync Slot</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    // Create header row automatically if sheet is empty
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow([
-        "Booking ID", "Date", "Timestamp", "Full Name",
-        "Phone Number", "College", "PG Name", "Locality", "Sharing", "Price"
-      ]);
+  <script>
+    // Connected Google Form endpoint & entry IDs from your pre-filled link
+    const GOOGLE_FORM_CONFIG = {
+      actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfeCYI87EGd5_P43GmIakP8WcIJlSkfkwmkBm0Ox1GeW3hxPQ/formResponse",
+      entries: {
+        pgName: "entry.33797179",
+        name: "entry.2022627283",
+        phone: "entry.1231761933",
+        college: "entry.542239459",
+        sharing: "entry.583721495"
+      }
+    };
+
+    const PG_LISTINGS = [
+      { name: "Ashraya Student Residency", type: "Boys", distance: "250 m from CIT", area: "Jai Bhuvaneshwari Layout, KR Puram", price: "₹7,200/mo", sharing: ["2 Sharing", "3 Sharing", "4 Sharing"], amenities: ["Wi-Fi", "3 Meals", "Laundry", "CCTV"] },
+      { name: "VJ Classic Mens PG", type: "Boys", distance: "400 m from CIT", area: "Cholanayakanahalli / KR Puram", price: "₹6,800/mo", sharing: ["2 Sharing", "3 Sharing", "4 Sharing"], amenities: ["Wi-Fi", "Homely Food", "Power Backup"] },
+      { name: "Kaveri Ladies Comforts", type: "Girls", distance: "350 m from CIT", area: "Basavanapura Main Rd, KR Puram", price: "₹7,800/mo", sharing: ["Single", "2 Sharing", "3 Sharing"], amenities: ["Biometric", "Wi-Fi", "3 Meals", "Warden"] },
+      { name: "Medahalli Nest Coliving", type: "Unisex", distance: "1.1 km from CIT", area: "Medahalli Main Rd, Bengaluru", price: "₹8,500/mo", sharing: ["Single", "2 Sharing", "3 Sharing"], amenities: ["High-Speed Wi-Fi", "Gym Access", "Housekeeping"] },
+      { name: "Cambridge Gate Executive PG", type: "Boys", distance: "180 m from CIT", area: "Near CIT Gate, KR Puram", price: "₹7,500/mo", sharing: ["2 Sharing", "3 Sharing"], amenities: ["Study Desks", "3 Meals", "RO Water"] },
+      { name: "Sri Sai Lakshmi Girls PG", type: "Girls", distance: "550 m from CIT", area: "Aavalahalli Rd, KR Puram", price: "₹7,400/mo", sharing: ["2 Sharing", "3 Sharing", "4 Sharing"], amenities: ["Wi-Fi", "North & South Food", "CCTV"] },
+      { name: "Deccan Horizon Stays", type: "Unisex", distance: "900 m from CIT", area: "Battarahalli, KR Puram", price: "₹8,200/mo", sharing: ["Single", "2 Sharing"], amenities: ["Furnished", "Wi-Fi", "Parking"] },
+      { name: "Nandi View Student Home", type: "Boys", distance: "650 m from CIT", area: "TC Palya Rd, KR Puram", price: "₹6,600/mo", sharing: ["3 Sharing", "4 Sharing"], amenities: ["Budget Friendly", "3 Meals", "Wi-Fi"] }
+    ];
+
+    const STORAGE_KEY = "vj_pgs_daily_bookings_v1";
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().slice(0, 10);
     }
 
-    sheet.appendRow([
-      data.bookingId || "",
-      data.date || "",
-      data.timestamp || "",
-      data.name || "",
-      "'" + (data.phone || ""),
-      data.college || "",
-      data.pgName || "",
-      data.locality || "",
-      data.sharing || "",
-      data.price || ""
-    ]);
+    function loadBookings() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
 
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: "success" }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-}</pre>
-                </div>
+    function saveBookings(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function populatePgSelect() {
+      const sel = document.getElementById("pgName");
+      sel.innerHTML = PG_LISTINGS.map(pg => `<option value="${pg.name}">${pg.name} (${pg.type})</option>`).join("");
+    }
+
+    function renderListings() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const type = document.getElementById("typeFilter").value;
+      const sharing = document.getElementById("sharingFilter").value;
+
+      const filtered = PG_LISTINGS.filter(pg => {
+        const matchesQuery = !q || `${pg.name} ${pg.area} ${pg.distance}`.toLowerCase().includes(q);
+        const matchesType = type === "ALL" || pg.type === type;
+        const matchesSharing = sharing === "ALL" || pg.sharing.includes(sharing);
+        return matchesQuery && matchesType && matchesSharing;
+      });
+
+      const grid = document.getElementById("pgGrid");
+      grid.innerHTML = filtered.map(pg => `
+        <article class="card">
+          <div>
+            <div class="badge-row">
+              <span class="badge">${pg.type} PG</span>
+              <span class="dist">${pg.distance}</span>
             </div>
-        </div>
-    </div>
-
-    <script>
-        // ============================================================
-        // 1. REAL PG LISTINGS DATA (Near CIT, KR Puram, Bengaluru)
-        // ============================================================
-        const pgListings = [
-            {
-                id: 1,
-                name: "Sri Balaji PG for Gents",
-                locality: "KR Puram (Jai Bhuvaneshwari Layout)",
-                distance: "Near CIT Campus",
-                type: "Boys",
-                sharing: {
-                    Single: 12000,
-                    Double: 7500,
-                    Triple: 5500
-                },
-                amenities: ["Food", "Wi-Fi", "Power Backup", "TV"]
-            },
-            {
-                id: 2,
-                name: "Sri Dhanalakshmi Luxury PG for Gents",
-                locality: "Bhattarahalli, KR Puram",
-                distance: "Near CIT Main Road",
-                type: "Boys",
-                sharing: {
-                    Double: 8000,
-                    Triple: 6000,
-                    Four: 5500
-                },
-                amenities: ["AC", "Wi-Fi", "All Meals", "Power Backup"]
-            },
-            {
-                id: 3,
-                name: "Cottage Ladies PG",
-                locality: "KR Puram",
-                distance: "KR Puram Center",
-                type: "Girls",
-                sharing: {
-                    Single: 16900,
-                    Double: 13000
-                },
-                amenities: ["Hygienic Rooms", "Wi-Fi", "Power Backup", "Security"]
-            },
-            {
-                id: 4,
-                name: "Sri Lakshmi PG for Ladies",
-                locality: "B Narayanapura, KR Puram",
-                distance: "B Narayanapura",
-                type: "Girls",
-                sharing: {
-                    Double: 6500,
-                    Triple: 5500,
-                    Four: 5000
-                },
-                amenities: ["Food", "Wi-Fi", "TV", "Power Backup"]
-            },
-            {
-                id: 5,
-                name: "Srisai PG for Ladies",
-                locality: "Krishnarajapura",
-                distance: "KR Puram Area",
-                type: "Girls",
-                sharing: {
-                    Double: 9100,
-                    Four: 7800
-                },
-                amenities: ["Food", "Wi-Fi", "Security", "Housekeeping"]
-            },
-            {
-                id: 6,
-                name: "Cayenne House (Stanza Living)",
-                locality: "Mahadevapura",
-                distance: "2.2 km from CIT",
-                type: "Unisex",
-                sharing: {
-                    Double: 12599
-                },
-                amenities: ["Furnished", "AC", "Wi-Fi", "Meals"]
-            },
-            {
-                id: 7,
-                name: "Colive Mclean",
-                locality: "KR Puram (Near Metro)",
-                distance: "Near KR Puram Metro",
-                type: "Unisex",
-                sharing: {
-                    Single: 28000,
-                    Double: 12999
-                },
-                amenities: ["Wi-Fi", "Power Backup", "TV", "Laundry"]
-            },
-            {
-                id: 8,
-                name: "Vikyath Spring Ladies PG",
-                locality: "Alfa Gardens, Ayyappa Nagar, KR Puram",
-                distance: "1.5 km from CIT",
-                type: "Girls",
-                sharing: {
-                    Single: 10000
-                },
-                amenities: ["Attached Bath", "Laundry", "East Facing"]
-            }
-        ];
-
-        // Storage Keys
-        const STORAGE_KEY_BOOKINGS = "vjpgs_bookings_v1";
-        const STORAGE_KEY_SHEETS_URL = "vjpgs_sheets_url_v1";
-
-        // Filter State
-        let activeTypeFilter = "All";
-        let activeSharingFilter = "All";
-        let searchQuery = "";
-
-        // Utility: Get today's date in YYYY-MM-DD format
-        function getTodayDateString() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, "0");
-            const day = String(now.getDate()).padStart(2, "0");
-            return `${year}-${month}-${day}`;
-        }
-
-        // Utility: Load bookings from localStorage
-        function getBookings() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY_BOOKINGS);
-                return raw ? JSON.parse(raw) : [];
-            } catch (e) {
-                console.error("Failed to load bookings:", e);
-                return [];
-            }
-        }
-
-        // Utility: Save bookings to localStorage
-        function saveBookings(bookings) {
-            try {
-                localStorage.setItem(STORAGE_KEY_BOOKINGS, JSON.stringify(bookings));
-            } catch (e) {
-                console.error("Failed to save bookings:", e);
-            }
-        }
-
-        // Utility: Get Google Sheets URL
-        function getSheetsUrl() {
-            return localStorage.getItem(STORAGE_KEY_SHEETS_URL) || "";
-        }
-
-        // Utility: Toast Notification
-        function showToast(message, type = "info") {
-            const container = document.getElementById("toast-container");
-            const toast = document.createElement("div");
-            const colors = {
-                success: "bg-emerald-600 text-white",
-                error: "bg-rose-600 text-white",
-                info: "bg-slate-900 text-white"
-            };
-            const icons = {
-                success: "fa-circle-check",
-                error: "fa-circle-exclamation",
-                info: "fa-circle-info"
-            };
-            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium transition-all duration-300 ${colors[type] || colors.info}`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${message}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = "0";
-                toast.style.transform = "translateY(8px)";
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        }
-
-        // Format currency in INR
-        function formatINR(amount) {
-            return "₹" + Number(amount).toLocaleString("en-IN");
-        }
-
-        // Update UI indicators for booking count & Google Sheets connection
-        function updateGlobalIndicators() {
-            const bookings = getBookings();
-            document.getElementById("header-booking-count").textContent = bookings.length;
-
-            const pill = document.getElementById("sheet-status-pill");
-            const sheetsUrl = getSheetsUrl();
-            if (sheetsUrl) {
-                pill.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200";
-                pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Google Sheets Connected`;
-            } else {
-                pill.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200";
-                pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Local Mode`;
-            }
-        }
-
-        // ============================================================
-        // 2. RENDER PG CARDS & FILTERING
-        // ============================================================
-        function getTypeBadgeClasses(type) {
-            if (type === "Boys") return "bg-blue-50 text-blue-700 border-blue-200";
-            if (type === "Girls") return "bg-pink-50 text-pink-700 border-pink-200";
-            return "bg-purple-50 text-purple-700 border-purple-200";
-        }
-
-        function getTypeIcon(type) {
-            if (type === "Boys") return "fa-mars";
-            if (type === "Girls") return "fa-venus";
-            return "fa-venus-mars";
-        }
-
-        function getAmenityIcon(amenity) {
-            const a = amenity.toLowerCase();
-            if (a.includes("wi-fi")) return "fa-wifi";
-            if (a.includes("food") || a.includes("meal")) return "fa-utensils";
-            if (a.includes("power")) return "fa-bolt";
-            if (a.includes("ac")) return "fa-snowflake";
-            if (a.includes("tv")) return "fa-tv";
-            if (a.includes("security")) return "fa-shield-halved";
-            if (a.includes("laundry")) return "fa-shirt";
-            if (a.includes("bath")) return "fa-shower";
-            if (a.includes("housekeeping") || a.includes("hygienic")) return "fa-sparkles";
-            return "fa-check";
-        }
-
-        function renderPGs() {
-            const grid = document.getElementById("pg-grid");
-            const emptyState = document.getElementById("empty-state");
-            const resultsCount = document.getElementById("results-count");
-            const resetBtn = document.getElementById("reset-filters-btn");
-
-            const filtered = pgListings.filter(pg => {
-                const matchesType = activeTypeFilter === "All" || pg.type === activeTypeFilter;
-                const matchesSharing = activeSharingFilter === "All" || Object.prototype.hasOwnProperty.call(pg.sharing, activeSharingFilter);
-                const q = searchQuery.trim().toLowerCase();
-                const matchesSearch =
-                    !q ||
-                    pg.name.toLowerCase().includes(q) ||
-                    pg.locality.toLowerCase().includes(q) ||
-                    pg.amenities.some(am => am.toLowerCase().includes(q));
-                return matchesType && matchesSharing && matchesSearch;
-            });
-
-            resultsCount.textContent = `Showing ${filtered.length} of ${pgListings.length} PGs near Cambridge Institute of Technology`;
-
-            if (activeTypeFilter !== "All" || activeSharingFilter !== "All" || searchQuery.trim() !== "") {
-                resetBtn.classList.remove("hidden");
-                resetBtn.classList.add("inline-flex");
-            } else {
-                resetBtn.classList.add("hidden");
-                resetBtn.classList.remove("inline-flex");
-            }
-
-            if (filtered.length === 0) {
-                grid.innerHTML = "";
-                emptyState.classList.remove("hidden");
-                return;
-            }
-
-            emptyState.classList.add("hidden");
-
-            grid.innerHTML = filtered.map(pg => {
-                const sharingEntries = Object.entries(pg.sharing);
-                const lowestPrice = Math.min(...Object.values(pg.sharing));
-
-                return `
-                    <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:border-brand-200 transition-all duration-300 flex flex-col overflow-hidden group">
-                        <!-- Card Header Band -->
-                        <div class="p-5 pb-4 flex flex-col gap-3">
-                            <div class="flex items-start justify-between gap-2">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${getTypeBadgeClasses(pg.type)}">
-                                    <i class="fa-solid ${getTypeIcon(pg.type)}"></i> ${pg.type} PG
-                                </span>
-                                <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
-                                    <i class="fa-solid fa-location-crosshairs text-brand-500"></i> ${pg.distance}
-                                </span>
-                            </div>
-
-                            <div>
-                                <h2 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors leading-snug">
-                                    ${pg.name}
-                                </h2>
-                                <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-location-dot text-slate-400"></i> ${pg.locality}
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Sharing Pricing Grid -->
-                        <div class="px-5 py-3 bg-slate-50/80 border-y border-slate-100">
-                            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2">Monthly Sharing Tariff</p>
-                            <div class="flex flex-wrap gap-2">
-                                ${sharingEntries.map(([label, price]) => `
-                                    <div class="flex-1 min-w-[90px] bg-white border border-slate-200 rounded-xl px-3 py-2 text-center">
-                                        <p class="text-[11px] font-medium text-slate-500">${label}</p>
-                                        <p class="text-sm font-bold text-slate-900">${formatINR(price)}</p>
-                                    </div>
-                                `).join("")}
-                            </div>
-                        </div>
-
-                        <!-- Amenities -->
-                        <div class="p-5 pt-4 flex-1 flex flex-col justify-between gap-4">
-                            <div class="flex flex-wrap gap-1.5">
-                                ${pg.amenities.map(am => `
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">
-                                        <i class="fa-solid ${getAmenityIcon(am)} text-brand-500 text-[10px]"></i> ${am}
-                                    </span>
-                                `).join("")}
-                            </div>
-
-                            <!-- Action Row -->
-                            <div class="pt-2 flex items-center justify-between gap-3">
-                                <div class="leading-tight">
-                                    <p class="text-[11px] text-slate-500">Starts from</p>
-                                    <p class="text-lg font-extrabold text-slate-900">${formatINR(lowestPrice)}<span class="text-xs font-medium text-slate-500">/mo</span></p>
-                                </div>
-                                <button
-                                    onclick="openBookingModal(${pg.id})"
-                                    class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm shadow-brand-500/20 flex items-center gap-2 transition active:scale-95"
-                                >
-                                    <i class="fa-solid fa-bookmark"></i> Book a Slot
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join("");
-        }
-
-        function resetFilters() {
-            activeTypeFilter = "All";
-            activeSharingFilter = "All";
-            searchQuery = "";
-            document.getElementById("search-input").value = "";
-            document.getElementById("sharing-filter").value = "All";
-            document.querySelectorAll(".type-filter-btn").forEach(btn => {
-                if (btn.dataset.type === "All") {
-                    btn.className = "type-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white shadow-sm transition shrink-0";
-                } else {
-                    btn.className = "type-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0";
-                }
-            });
-            renderPGs();
-        }
-
-        // ============================================================
-        // 3. BOOKING MODAL & GOOGLE SHEETS SYNC
-        // ============================================================
-        let currentBookingPG = null;
-
-        function openBookingModal(pgId) {
-            const pg = pgListings.find(item => item.id === pgId);
-            if (!pg) return;
-            currentBookingPG = pg;
-
-            document.getElementById("booking-pg-id").value = pg.id;
-            document.getElementById("modal-pg-name").textContent = pg.name;
-            document.getElementById("modal-pg-meta").textContent = `${pg.locality} • ${pg.type} PG`;
-
-            // Populate sharing dropdown with this PG's options
-            const sharingSelect = document.getElementById("user-sharing");
-            sharingSelect.innerHTML = Object.entries(pg.sharing)
-                .map(([label, price]) => `<option value="${label}">${label} Sharing — ${formatINR(price)}/month</option>`)
-                .join("");
-
-            // Reset form & confirmation state
-            document.getElementById("booking-form").classList.remove("hidden");
-            document.getElementById("booking-confirmation").classList.add("hidden");
-            document.getElementById("phone-error").classList.add("hidden");
-
-            const syncNote = document.getElementById("modal-sync-note");
-            syncNote.textContent = getSheetsUrl()
-                ? "Google Sheets is connected! Submitting this form will immediately record your slot in our daily Google Sheet."
-                : "Your booking details will be logged with today's date in the Daily Bookings Tracker (configure Google Sheets URL in Tracker for live sheet sync).";
-
-            const modal = document.getElementById("booking-modal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-            document.body.style.overflow = "hidden";
-        }
-
-        function closeBookingModal() {
-            const modal = document.getElementById("booking-modal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-            document.body.style.overflow = "";
-        }
-
-        // Handle Booking Form Submission
-        document.getElementById("booking-form").addEventListener("submit", async function (e) {
-            e.preventDefault();
-            if (!currentBookingPG) return;
-
-            const name = document.getElementById("user-name").value.trim();
-            const phone = document.getElementById("user-phone").value.trim();
-            const college = document.getElementById("user-college").value.trim();
-            const sharing = document.getElementById("user-sharing").value;
-            const phoneError = document.getElementById("phone-error");
-
-            // Validate 10-digit Indian mobile number
-            if (!/^\d{10}$/.test(phone)) {
-                phoneError.classList.remove("hidden");
-                document.getElementById("user-phone").focus();
-                return;
-            }
-            phoneError.classList.add("hidden");
-
-            const submitBtn = document.getElementById("submit-booking-btn");
-            const originalBtnHtml = submitBtn.innerHTML;
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving Booking...`;
-
-            const existingBookings = getBookings();
-            const nextNum = 1001 + existingBookings.length;
-            const bookingId = `VJPG-${nextNum}`;
-            const now = new Date();
-            const dateStr = getTodayDateString();
-            const timestampStr = now.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
-            const price = currentBookingPG.sharing[sharing] || 0;
-
-            const bookingRecord = {
-                bookingId,
-                date: dateStr,
-                timestamp: timestampStr,
-                name,
-                phone,
-                college,
-                pgName: currentBookingPG.name,
-                locality: currentBookingPG.locality,
-                sharing,
-                price: formatINR(price),
-                sheetStatus: "Local Only"
-            };
-
-            // Send POST request to Google Apps Script Web App if configured
-            const sheetsUrl = getSheetsUrl();
-            if (sheetsUrl) {
-                try {
-                    await fetch(sheetsUrl, {
-                        method: "POST",
-                        mode: "no-cors", // Required for standard Google Apps Script Web Apps from browser
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify(bookingRecord)
-                    });
-                    bookingRecord.sheetStatus = "Synced to Sheet";
-                } catch (err) {
-                    console.error("Google Sheets sync failed:", err);
-                    bookingRecord.sheetStatus = "Sync Failed (Saved Locally)";
-                }
-            }
-
-            // Persist in localStorage
-            existingBookings.unshift(bookingRecord);
-            saveBookings(existingBookings);
-            updateGlobalIndicators();
-
-            // Show Confirmation View
-            document.getElementById("conf-id").textContent = bookingRecord.bookingId;
-            document.getElementById("conf-date").textContent = bookingRecord.timestamp;
-            document.getElementById("conf-pg").textContent = bookingRecord.pgName;
-            document.getElementById("conf-sharing").textContent = `${bookingRecord.sharing} (${bookingRecord.price})`;
-            document.getElementById("conf-student").textContent = `${bookingRecord.name} • ${bookingRecord.phone}`;
-            const confSync = document.getElementById("conf-sync");
-            confSync.textContent = bookingRecord.sheetStatus;
-            confSync.className = bookingRecord.sheetStatus === "Synced to Sheet"
-                ? "font-semibold text-emerald-600"
-                : "font-semibold text-amber-600";
-
-            document.getElementById("booking-form").classList.add("hidden");
-            document.getElementById("booking-confirmation").classList.remove("hidden");
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalBtnHtml;
-            document.getElementById("user-name").value = "";
-            document.getElementById("user-phone").value = "";
-
-            showToast(`Slot booked! ID: ${bookingRecord.bookingId}`, "success");
-        });
-
-        // ============================================================
-        // 4. DAILY BOOKINGS TRACKER & CSV EXPORT
-        // ============================================================
-        function openTrackerModal() {
-            const modal = document.getElementById("tracker-modal");
-            const dateInput = document.getElementById("tracker-date-filter");
-            if (!dateInput.value) {
-                dateInput.value = getTodayDateString();
-            }
-            document.getElementById("sheets-url-input").value = getSheetsUrl();
-            renderTrackerTable();
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-            document.body.style.overflow = "hidden";
-        }
-
-        function closeTrackerModal() {
-            const modal = document.getElementById("tracker-modal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-            document.body.style.overflow = "";
-        }
-
-        function switchTrackerTab(tab) {
-            const btnBookings = document.getElementById("tab-bookings");
-            const btnSheets = document.getElementById("tab-sheets");
-            const panelBookings = document.getElementById("panel-bookings");
-            const panelSheets = document.getElementById("panel-sheets");
-
-            if (tab === "bookings") {
-                btnBookings.className = "px-4 py-3 text-sm font-semibold border-b-2 border-brand-600 text-brand-600 whitespace-nowrap";
-                btnSheets.className = "px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap";
-                panelBookings.classList.remove("hidden");
-                panelSheets.classList.add("hidden");
-                renderTrackerTable();
-            } else {
-                btnSheets.className = "px-4 py-3 text-sm font-semibold border-b-2 border-brand-600 text-brand-600 whitespace-nowrap";
-                btnBookings.className = "px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap";
-                panelSheets.classList.remove("hidden");
-                panelBookings.classList.add("hidden");
-            }
-        }
-
-        function setTrackerDateAll() {
-            document.getElementById("tracker-date-filter").value = "";
-            renderTrackerTable();
-        }
-
-        function renderTrackerTable() {
-            const filterDate = document.getElementById("tracker-date-filter").value;
-            const allBookings = getBookings();
-            const filtered = filterDate
-                ? allBookings.filter(b => b.date === filterDate)
-                : allBookings;
-
-            // Update Stats
-            document.getElementById("stat-total").textContent = filtered.length;
-            document.getElementById("stat-single").textContent = filtered.filter(b => b.sharing === "Single").length;
-            document.getElementById("stat-double").textContent = filtered.filter(b => b.sharing === "Double").length;
-            document.getElementById("stat-triple").textContent = filtered.filter(b => b.sharing === "Triple").length;
-            document.getElementById("stat-four").textContent = filtered.filter(b => b.sharing === "Four").length;
-
-            const tbody = document.getElementById("bookings-table-body");
-            if (filtered.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="8" class="px-4 py-10 text-center text-slate-400 text-sm">
-                            <i class="fa-regular fa-calendar-xmark text-2xl mb-2 block"></i>
-                            No bookings recorded ${filterDate ? `for <strong>${filterDate}</strong>` : "yet"}.
-                        </td>
-                    </tr>
-                `;
-                return;
-            }
-
-            tbody.innerHTML = filtered.map(b => {
-                const statusBadge = b.sheetStatus === "Synced to Sheet"
-                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-check"></i> Synced</span>`
-                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">${b.sheetStatus}</span>`;
-
-                return `
-                    <tr class="hover:bg-slate-50 transition">
-                        <td class="px-4 py-3 font-mono font-bold text-brand-600 text-xs whitespace-nowrap">${b.bookingId}</td>
-                        <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">${b.date}<br><span class="text-[11px] text-slate-400">${b.timestamp}</span></td>
-                        <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">${b.name}</td>
-                        <td class="px-4 py-3 text-slate-700 whitespace-nowrap">${b.phone}</td>
-                        <td class="px-4 py-3 text-slate-600 max-w-[160px] truncate" title="${b.college}">${b.college}</td>
-                        <td class="px-4 py-3 text-slate-800 font-medium max-w-[180px] truncate" title="${b.pgName}">${b.pgName}</td>
-                        <td class="px-4 py-3 whitespace-nowrap">
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">${b.sharing}</span>
-                        </td>
-                        <td class="px-4 py-3 whitespace-nowrap">${statusBadge}</td>
-                    </tr>
-                `;
-            }).join("");
-        }
-
-        function exportBookingsCSV() {
-            const bookings = getBookings();
-            if (bookings.length === 0) {
-                showToast("No bookings available to export.", "info");
-                return;
-            }
-            const headers = ["Booking ID", "Date", "Timestamp", "Full Name", "Phone Number", "College", "PG Name", "Locality", "Sharing", "Price", "Sheet Status"];
-            const rows = bookings.map(b => [
-                b.bookingId, b.date, b.timestamp, b.name, b.phone, b.college, b.pgName, b.locality, b.sharing, b.price, b.sheetStatus
-            ].map(val => `"${String(val || "").replace(/"/g, '""')}"`).join(","));
-
-            const csvContent = [headers.join(","), ...rows].join("\n");
-            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `VJ_PGs_Bookings_${getTodayDateString()}.csv`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast("CSV exported successfully!", "success");
-        }
-
-        function clearAllBookings() {
-            if (getBookings().length === 0) return;
-            saveBookings([]);
-            updateGlobalIndicators();
-            renderTrackerTable();
-            showToast("Local booking history cleared.", "info");
-        }
-
-        function saveSheetsUrl() {
-            const url = document.getElementById("sheets-url-input").value.trim();
-            if (url) {
-                localStorage.setItem(STORAGE_KEY_SHEETS_URL, url);
-                showToast("Google Sheets Web App URL saved!", "success");
-            } else {
-                localStorage.removeItem(STORAGE_KEY_SHEETS_URL);
-                showToast("Google Sheets URL removed. Switched to Local Mode.", "info");
-            }
-            updateGlobalIndicators();
-        }
-
-        function copyAppsScript() {
-            const codeText = document.getElementById("apps-script-code").textContent;
-            const temp = document.createElement("textarea");
-            temp.value = codeText;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand("copy");
-            temp.remove();
-            showToast("Apps Script code copied to clipboard!", "success");
-        }
-
-        // ============================================================
-        // 5. EVENT LISTENERS & INITIALIZATION
-        // ============================================================
-        document.getElementById("search-input").addEventListener("input", e => {
-            searchQuery = e.target.value;
-            renderPGs();
-        });
-
-        document.getElementById("sharing-filter").addEventListener("change", e => {
-            activeSharingFilter = e.target.value;
-            renderPGs();
-        });
-
-        document.querySelectorAll(".type-filter-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-                activeTypeFilter = btn.dataset.type;
-                document.querySelectorAll(".type-filter-btn").forEach(b => {
-                    b.className = "type-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0";
-                });
-                btn.className = "type-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white shadow-sm transition shrink-0";
-                renderPGs();
-            });
-        });
-
-        document.getElementById("reset-filters-btn").addEventListener("click", resetFilters);
-        document.getElementById("tracker-date-filter").addEventListener("change", renderTrackerTable);
-
-        // Close modals on backdrop click
-        document.getElementById("booking-modal").addEventListener("click", e => {
-            if (e.target.id === "booking-modal") closeBookingModal();
-        });
-        document.getElementById("tracker-modal").addEventListener("click", e => {
-            if (e.target.id === "tracker-modal") closeTrackerModal();
-        });
-
-        // Initial render
-        renderPGs();
-        updateGlobalIndicators();
-    </script>
+            <h3>${pg.name}</h3>
+            <p class="addr">${pg.area}</p>
+            <p class="price">${pg.price}</p>
+            <div class="amenities">
+              ${pg.sharing.map(s => `<span class="chip">${s}</span>`).join("")}
+              ${pg.amenities.map(a => `<span class="chip">${a}</span>`).join("")}
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="openBooking('${pg.name.replace(/'/g, "\\'")}')">Book a Slot</button>
+        </article>
+      `).join("") || `<p style="color:var(--muted);">No matching PGs found.</p>`;
+    }
+
+    function renderTracker() {
+      const bookings = loadBookings();
+      const selectedDate = document.getElementById("trackerDate").value || getTodayISO();
+      const dayRows = bookings.filter(b => b.date === selectedDate);
+
+      document.getElementById("statDayCount").textContent = dayRows.length;
+      document.getElementById("statTotalCount").textContent = bookings.length;
+
+      const counts = {};
+      bookings.forEach(b => { counts[b.sharing] = (counts[b.sharing] || 0) + 1; });
+      const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById("statTopSharing").textContent = top ? `${top[0]} (${top[1]})` : "—";
+
+      const tbody = document.getElementById("bookingsTableBody");
+      const rowsToShow = bookings.slice().reverse();
+      tbody.innerHTML = rowsToShow.map(b => `
+        <tr>
+          <td>${b.date}</td>
+          <td>${b.time}</td>
+          <td>${b.pgName}</td>
+          <td>${b.name}</td>
+          <td>${b.phone}</td>
+          <td>${b.college}</td>
+          <td>${b.sharing}</td>
+          <td>${b.synced ? "Sent to Form" : "Local only"}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="8" style="color:var(--muted);">No bookings recorded yet.</td></tr>`;
+    }
+
+    function openBooking(pgName) {
+      if (pgName) document.getElementById("pgName").value = pgName;
+      document.getElementById("formStatus").style.display = "none";
+      document.getElementById("bookingModal").classList.add("open");
+    }
+
+    async function postToGoogleForm(payload) {
+      const params = new URLSearchParams();
+      params.append(GOOGLE_FORM_CONFIG.entries.pgName, payload.pgName);
+      params.append(GOOGLE_FORM_CONFIG.entries.name, payload.name);
+      params.append(GOOGLE_FORM_CONFIG.entries.phone, payload.phone);
+      params.append(GOOGLE_FORM_CONFIG.entries.college, payload.college);
+      params.append(GOOGLE_FORM_CONFIG.entries.sharing, payload.sharing);
+
+      await fetch(GOOGLE_FORM_CONFIG.actionUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: params.toString()
+      });
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBookingBtn");
+      const status = document.getElementById("formStatus");
+      btn.disabled = true;
+
+      const now = new Date();
+      const payload = {
+        date: getTodayISO(),
+        time: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        pgName: document.getElementById("pgName").value,
+        name: document.getElementById("studentName").value.trim(),
+        phone: document.getElementById("studentPhone").value.trim(),
+        college: document.getElementById("studentCollege").value.trim(),
+        sharing: document.getElementById("sharingPref").value,
+        synced: false
+      };
+
+      try {
+        await postToGoogleForm(payload);
+        payload.synced = true;
+        status.textContent = "Slot booked and submitted to Google Forms / Sheets!";
+      } catch {
+        status.textContent = "Saved locally. Check your internet connection for Google Form sync.";
+      }
+
+      const list = loadBookings();
+      list.push(payload);
+      saveBookings(list);
+      renderTracker();
+
+      status.style.display = "block";
+      btn.disabled = false;
+      setTimeout(() => {
+        document.getElementById("bookingModal").classList.remove("open");
+        document.getElementById("studentName").value = "";
+        document.getElementById("studentPhone").value = "";
+      }, 1100);
+    });
+
+    document.getElementById("openGenericBooking").addEventListener("click", () => openBooking());
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("bookingModal").classList.remove("open");
+    });
+    document.getElementById("searchInput").addEventListener("input", renderListings);
+    document.getElementById("typeFilter").addEventListener("change", renderListings);
+    document.getElementById("sharingFilter").addEventListener("change", renderListings);
+    document.getElementById("trackerDate").addEventListener("change", renderTracker);
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const view = tab.dataset.view;
+        document.getElementById("listingsView").style.display = view === "listings" ? "block" : "none";
+        document.getElementById("trackerView").style.display = view === "tracker" ? "block" : "none";
+      });
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const bookings = loadBookings();
+      const headers = ["Date", "Time", "PG Name", "Name", "Phone", "College", "Sharing", "Synced"];
+      const csv = [headers.join(",")].concat(
+        bookings.map(b => [b.date, b.time, b.pgName, b.name, b.phone, b.college, b.sharing, b.synced]
+          .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+      ).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `vj-pgs-bookings-${getTodayISO()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("trackerDate").value = getTodayISO();
+    populatePgSelect();
+    renderListings();
+    renderTracker();
+  </script>
 </body>
 </html>
