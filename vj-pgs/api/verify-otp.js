@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   const email = String(req.body?.email || "").trim().toLowerCase();
   const code = String(req.body?.code || "").trim();
 
-  if (!email || !/^\\d{6}$/.test(code)) {
+  if (!email || !/^\d{6}$/.test(code)) {
     return res.status(400).json({ verified: false, error: "Enter a valid 6-digit OTP" });
   }
 
