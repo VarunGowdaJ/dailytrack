@@ -495,7 +495,6 @@
   </div>
 
   <script>
-    // Replace entry.EMAIL_ID with the actual entry ID from your Google Form pre-filled link
     const GOOGLE_FORM_CONFIG = {
       actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfeCYI87EGd5_P43GmIakP8WcIJlSkfkwmkBm0Ox1GeW3hxPQ/formResponse",
       entries: {
@@ -504,7 +503,7 @@
         phone: "entry.1231761933",
         college: "entry.542239459",
         sharing: "entry.583721495",
-        email: "varungowdaj77@gmail.com"
+        email: "entry.EMAIL_ID"
       }
     };
 
@@ -682,22 +681,41 @@
     });
 
     document.getElementById("sendOtpBtn").addEventListener("click", async () => {
+      if (location.protocol === "file:") {
+        return setStatus("Open the deployed Vercel URL, not file://, to send OTP.", true);
+      }
       const email = document.getElementById("studentEmail").value.trim().toLowerCase();
       if (!email) return setStatus("Enter your email first.", true);
+
       const btn = document.getElementById("sendOtpBtn");
       btn.disabled = true;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+
       try {
         const res = await fetch("/api/send-otp", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email })
+          body: JSON.stringify({ email }),
+          signal: controller.signal
         });
-        const data = await res.json();
-        if (!res.ok) return setStatus(data.error || "Could not send OTP.", true);
+
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch {}
+
+        if (!res.ok) {
+          const msg = data.error || `Request failed (HTTP ${res.status})`;
+          return setStatus(data.detail ? `${msg}: ${data.detail}` : msg, true);
+        }
         setStatus("OTP sent to your email. Check inbox or spam.");
-      } catch {
-        setStatus("Network error while sending OTP.", true);
+      } catch (err) {
+        const msg = err?.name === "AbortError"
+          ? "Request timed out calling /api/send-otp."
+          : `Network error calling /api/send-otp (${err?.message || "check deployment"})`;
+        setStatus(msg, true);
       } finally {
+        clearTimeout(timer);
         btn.disabled = false;
       }
     });
@@ -706,21 +724,28 @@
       const email = document.getElementById("studentEmail").value.trim().toLowerCase();
       const code = document.getElementById("otpInput").value.trim();
       if (!email || !code) return setStatus("Enter both email and OTP.", true);
+
       const btn = document.getElementById("verifyOtpBtn");
       btn.disabled = true;
+
       try {
         const res = await fetch("/api/verify-otp", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, code })
         });
-        const data = await res.json();
-        if (!res.ok || !data.verified) return setStatus(data.error || "OTP verification failed.", true);
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch {}
+
+        if (!res.ok || !data.verified) {
+          return setStatus(data.error || `Verification failed (HTTP ${res.status})`, true);
+        }
         verifiedEmail = email;
         document.getElementById("otpVerifiedBadge").style.display = "block";
         setStatus("Email verified. Click Confirm Booking to submit.");
-      } catch {
-        setStatus("Network error while verifying OTP.", true);
+      } catch (err) {
+        setStatus(`Network error while verifying OTP (${err?.message || "check deployment"})`, true);
       } finally {
         btn.disabled = false;
       }
